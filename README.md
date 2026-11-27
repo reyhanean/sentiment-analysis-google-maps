@@ -110,6 +110,26 @@ Dibaca dari word cloud:
 Kata "nya" muncul menonjol di ketiga kelas dan nama toko "ramayana" juga sering muncul. Keduanya tidak membantu membedakan sentimen, sehingga layak dimasukkan ke daftar stopword tambahan.
 
 ---
+##**Perancangan Sistem**
+Aplikasi dirancang dengan UML. Berikut tiga diagram utamanya.
+
+### Use Case Diagram
+
+![Use Case Diagram](docs/uml/usecase.png)
+
+Pengguna dapat mendaftar dan masuk ke sistem, mengunggah dataset ulasan, dan melatih model Complement Naive Bayes. Hasil evaluasi ditampilkan di dashboard (distribusi sentimen, confusion matrix, 20 kata teratas, word cloud) dan dapat diunduh sebagai laporan PDF. Pengguna juga dapat memprediksi sentimen ulasan baru.
+
+### Activity Diagram: Proses dan Latih Model
+
+![Activity Diagram](docs/uml/activity.png)
+
+Sistem memvalidasi format dan kolom CSV, membersihkan data, lalu memeriksa kecukupan jumlah data. Jika valid, sistem menjalankan preprocessing, pelabelan, pembagian data 80:20 dengan oversampling, ekstraksi TF-IDF, dan pelatihan model. Jika tidak valid atau data kurang, sistem menampilkan pesan error.
+
+### Sequence Diagram: Proses dan Latih Model
+
+![Sequence Diagram](docs/uml/sequence.png)
+
+Alur permintaan dari halaman dashboard ke aplikasi (`POST /upload`), proses pelatihan, penyimpanan model, sampai pengguna diarahkan ke dashboard.
 
 ## Insight
 
